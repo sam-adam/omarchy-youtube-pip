@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "samsuh.youtube-pip",
+  "name": "YouTube Player",
+  "version": "1.0.0",
+  "author": "sam-adam",
+  "license": "MIT",
+  "description": "Shows the active YouTube video title in the bar and plays the video directly inside the popup panel using yt-dlp and QtMultimedia.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "YouTube Player",
+    "description": "Video title in the bar, embedded 16:9 video player and playback controls inside the popup card.",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "centerBegin",
+    "defaults": {
+      "maxBarTitleChars": 28,
+      "videoQuality": "720p",
+      "playerWidth": 420,
+      "pauseOnClose": false
+    },
+    "schema": [
+      {
+        "key": "maxBarTitleChars",
+        "type": "integer",
+        "label": "Max bar title length",
+        "min": 10,
+        "max": 60,
+        "step": 2,
+        "defaultValue": 28
+      },
+      {
+        "key": "videoQuality",
+        "type": "enum",
+        "label": "Video quality",
+        "options": [
+          "360p",
+          "720p",
+          "Best"
+        ],
+        "defaultValue": "720p"
+      },
+      {
+        "key": "playerWidth",
+        "type": "integer",
+        "label": "Player popup width (px)",
+        "min": 320,
+        "max": 720,
+        "step": 20,
+        "defaultValue": 420
+      },
+      {
+        "key": "pauseOnClose",
+        "type": "boolean",
+        "label": "Pause playback when popup closes",
+        "defaultValue": false
+      }
+    ]
+  }
+}
